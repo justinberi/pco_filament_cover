@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.gcode
+*.bgcode
+*.3mf.bak
+renders/

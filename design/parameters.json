@@ -1,0 +1,62 @@
+{
+  "_comment": "Single source of truth for the cover's driving dimensions (mm). The SVG concept generator reads this file and the CAD model will too. Values marked VERIFY are assumptions until measured on the printer.",
+  "printer": {
+    "width": 415,
+    "depth": 444,
+    "height": 555,
+    "_note": "iFixit lists 415 x 444 x 555 mm (X/Y/Z). Side face assumed to be depth x height. VERIFY."
+  },
+  "spool": {
+    "diameter": 200,
+    "width": 70,
+    "_note": "1 kg spool envelope (Prusament ~200 mm OD). Wider spools (Polymaker ~75 mm) need interior_depth >= 105."
+  },
+  "spool_offset_above_cover_centre": 10,
+  "spool_protrusion_from_side_face": 80,
+  "_spool_protrusion_note": "How far the spool's outer face stands proud of the steel side face on the stock holder. VERIFY: drives interior_depth.",
+
+  "interior_width": 260,
+  "interior_height": 300,
+  "interior_depth": 100,
+
+  "wall": 3.0,
+  "flange_width": 18,
+  "flange_thickness": 5,
+
+  "lip_width": 10,
+  "lip_thickness": 3,
+  "lip_chamfer": 45,
+
+  "window_thickness": 3,
+  "window_clearance": 1.0,
+  "_window_note": "Cut-to-size vendors quote +-1 mm; 1.0 mm nominal gap per side (258 x 298 sheet) still fits a +1 mm sheet. Gap is filled with epoxy.",
+
+  "magnet_diameter": 10,
+  "magnet_thickness": 3,
+  "magnet_pocket_clearance": 0.3,
+  "magnet_skin": 0.6,
+  "magnet_count": 16,
+  "magnet_pull_rated_kg": 2.3,
+  "magnet_derate": 0.3,
+  "_magnet_note": "Derate covers 0.6 mm PETG skin, powder coat and thin sheet steel. Real pull must be tested on a coupon.",
+
+  "grip_length": 90,
+  "grip_height": 24,
+  "grip_depth": 14,
+  "grip_centre_y": 60,
+
+  "basket_length": 180,
+  "basket_depth": 60,
+  "basket_height": 32,
+  "basket_wall": 1.6,
+  "basket_rail_x": 60,
+
+  "split_x": 0,
+  "split_y": 0,
+  "bed_x": 250,
+  "bed_y": 220,
+  "bed_z": 270,
+
+  "petg_density": 1.27,
+  "acrylic_density": 1.19
+}
