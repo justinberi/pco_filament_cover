@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spool cover design review</title>
-<meta name="claude:search" content="Design review of a magnetic, fastener-free 3D-printed PETG spool cover with an epoxied acrylic window and desiccant basket for a Prusa CORE One printer. Shows concept drawings, construction details, print plan, bill of materials, requirement checks, risks and open measurements. Reads like an engineering drawing package or design review board.">
+<meta name="claude:search" content="Design review of a magnetic, fastener-free, flangeless 3D-printed PETG spool cover with a hidden-groove acrylic window and desiccant basket for a Prusa CORE One printer. Shows concept drawings, construction details, print plan, bill of materials, requirement checks, risks and open measurements. Reads like an engineering drawing package or design review board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -78,15 +78,15 @@ dialog .x{position:sticky;top:0;float:right;margin:8px;min-width:44px;min-height
 <header class="band top">
 <div class="wrap">
 <h1>Spool cover design review</h1>
-<p class="lede">A fastener-free PETG cover for the spool on the side of a Prusa CORE One. It is held by 16 magnets, has an epoxied acrylic window and a desiccant basket, and comes off whole by its finger pulls. <strong style="color:#fff">The concept is ready for review. CAD is waiting on six measurements of the printer.</strong></p>
+<p class="lede">A fastener-free, flangeless PETG cover for the spool on the side of a Prusa CORE One. 32 small bar magnets are glued into the wall ends. The acrylic window sits in a hidden groove behind an opaque rim, so no glue shows. A desiccant basket sits on the floor, and the cover comes off whole by its finger pulls. <strong style="color:#fff">v2 has been reviewed three times, its findings are fixed, and it passes all 53 fit, glue-visibility and printability checks. CAD is waiting on six measurements of the printer.</strong></p>
 <div class="figs">
-<div class="fg"><b>302 × 342 × 106</b><span>outside, mm</span></div>
-<div class="fg"><b>≈ 11 kgf</b><span>pull-off, 16 × N52 (est.)</span></div>
+<div class="fg"><b>266 × 306 × 106.6</b><span>outside, mm, no flange</span></div>
+<div class="fg"><b>≈ 8.8 kgf</b><span>pull-off, 32 × 10×2×2 N52 (est.)</span></div>
 <div class="fg"><b>0</b><span>fasteners</span></div>
-<div class="fg"><b>≈ 0.94 kg</b><span>PETG, 3 plates, no supports</span></div>
-<div class="fg"><b>258 × 298 × 3</b><span>cast acrylic window, mm</span></div>
+<div class="fg"><b>≈ 0.76 kg</b><span>PETG, 3 plates, no supports</span></div>
+<div class="fg"><b>0</b><span>glue visible from outside</span></div>
 </div>
-<button class="hero" data-src="concepts/01-concept-pictorial.svg" aria-label="Open the pictorial sheet full size"><img src="concepts/01-concept-pictorial.svg" alt="Pictorial concept: orange PETG box on a steel printer side, acrylic window showing a blue spool and a grey desiccant basket, magnets around the rear flange, finger pull on the side wall"></button>
+<button class="hero" data-src="concepts/01-concept-pictorial.svg" aria-label="Open the pictorial sheet full size"><img src="concepts/01-concept-pictorial.svg" alt="Pictorial concept: flangeless orange PETG box on a steel printer side, 9 mm rim around an acrylic window showing a blue spool and a grey desiccant basket, finger pull on the side wall, inset of the rear face with magnet slots"></button>
 </div>
 </header>
 
@@ -96,14 +96,19 @@ dialog .x{position:sticky;top:0;float:right;margin:8px;min-width:44px;min-height
 
 <main>
 <section class="band" id="asks"><div class="wrap">
-<h2>Four decisions for reviewers</h2>
+<h2>What changed in v2, and what's still open</h2>
 <div class="ask">
-<strong>Approve or redirect before CAD starts:</strong>
+<strong>Done in v2:</strong>
 <ol>
-<li><strong>Basket on the floor wall.</strong> The brief says "one of the side walls". The basket sits on the bottom wall so the packs rest by gravity and the indicating gel shows through the window. The alternative is a pocket hung on a vertical wall. <span class="tag dc">decide</span></li>
-<li><strong>Magnet ring in the rear flange:</strong> 16 × Ø10×3 N52 behind a 0.6 mm skin, about 11 kgf estimated. Firm, but you peel it off from one side by the pulls. <span class="tag dc">decide</span></li>
-<li><strong>Window flush inside the rim</strong>, glued to a 10 mm lip, rather than lapped over the outside face. The rim protects the edges, and the 1 mm gap absorbs the ±1 mm vendor tolerance. <span class="tag dc">decide</span></li>
-<li><strong>Four corner parts</strong>, joined with glued keys and splice plates, because the cover is bigger than the 250 × 220 bed. <span class="tag dc">decide</span></li>
+<li><strong>Flange removed.</strong> 32 × 10×2×2 mm N52 bars, the same part as the split-tkl keyboard, are glued into slots in the 4.6 mm wall end. The thickening is on the inside, so the outside stays plain. <span class="tag ok">done</span></li>
+<li><strong>Window slotted into the walls.</strong> It's captured in a 3.6 mm groove behind a 9 mm opaque rim, and held by small epoxy dabs placed at the lip corner before the corners close. A capillary break in the lip stops wicking, and a check confirms the glue is hidden at a 45° view. <span class="tag ok">done</span></li>
+<li><strong>Printed front face down</strong>, so the visible rim gets the smooth sheet finish. A layer scan confirms there are no islands and no overhangs beyond 45°. <span class="tag ok">done</span></li>
+<li><strong>Review fixes.</strong> Review 2 found that the groove roof and the finger-pull bump would print as floating islands; both were redesigned. Review 3 reworked the glue-up, seams, basket dovetail and magnet setting. Changes include flush marked magnets, magnetic basket stops and an optional PTFE notch. <span class="tag ok">done</span></li>
+</ol>
+<strong>Still to decide:</strong>
+<ol>
+<li><strong>Basket on the floor wall.</strong> The brief says "one of the side walls". The floor wall lets the packs rest by gravity and shows the gel through the window. <span class="tag dc">decide</span></li>
+<li><strong>Magnet supplier:</strong> no verified listing for 10×2×2 N52 yet. Buy about 50 to cover both projects. <span class="tag dc">decide</span></li>
 </ol>
 </div>
 </div></section>
@@ -112,16 +117,17 @@ dialog .x{position:sticky;top:0;float:right;margin:8px;min-width:44px;min-height
 <h2>How it works</h2>
 
 <div class="row">
-<div><h3>Held by magnets, nothing screwed</h3>
-<p>An 18 × 5 mm flange runs round the back. Its 16 blind pockets open to the front, leaving a 0.6 mm PETG skin against the printer, so the magnets never touch the powder coat. They print as plain holes with no pause; drop each magnet in on epoxy and cap it flush.</p>
-<p>The magnets avoid the seams, and any of them can be left out to soften the pull.</p></div>
-<div><button class="sheet" data-src="concepts/03-construction-details.svg" aria-label="Open details sheet"><svg viewBox="40 90 420 360" role="img" aria-label="Detail A: flange section with magnet, epoxy cap and skin against steel"><image href="concepts/03-construction-details.svg" width="1400" height="1000"/></svg></button><div class="cap">Detail A: flange magnet pocket, 7:1</div></div>
+<div><h3>Held by magnets, no flange</h3>
+<p>The wall end thickens inside to 4.6 mm over its last 3.7 mm, with a 45° step that prints without support. It carries 32 slots, each 10.2 × 2.2 × 2.1 mm. Each 10×2×2 N52 bar goes in on a small drop of epoxy, marked pole face out. A steel bar, lowered onto each wall end in turn, holds the magnets flush while they cure.</p>
+<p>That's 8 magnets per wall, kept 5.7 mm clear of every seam tongue. The estimate is about 8.8 kgf pull-off. Sliding is the thinner margin at about 1.64× the cover's weight, which the coupon test checks first.</p></div>
+<div><button class="sheet" data-src="concepts/03-construction-details.svg" aria-label="Open details sheet"><svg viewBox="40 90 420 360" role="img" aria-label="Detail A: wall-end section with the inner band, magnet slot and epoxy against the steel"><image href="concepts/03-construction-details.svg" width="1400" height="1000"/></svg></button><div class="cap">Detail A: magnet slot in the wall end, 16:1</div></div>
 </div>
 
 <div class="row">
-<div><h3>Window glued, flush in the rim</h3>
-<p>3 mm cast acrylic sits on a 10 mm printed lip. A 45° chamfer under the lip lets it print without supports. Scuff a 12 mm border, mask the aperture, bond with clear two-part epoxy and fill the 1 mm edge gap. Once cured, the window bridges all four seams and stiffens the frame.</p></div>
-<div><button class="sheet" data-src="concepts/03-construction-details.svg" aria-label="Open details sheet"><svg viewBox="500 90 420 360" role="img" aria-label="Detail B: window lip section with epoxy bond line and chamfer"><image href="concepts/03-construction-details.svg" width="1400" height="1000"/></svg></button><div class="cap">Detail B: window lip and bond, 7:1</div></div>
+<div><h3>Window slotted in, glue out of sight</h3>
+<p>The 260 × 300 mm cast acrylic window sits in a 3.6 mm groove that starts 2 mm from the outside. A 3 mm lip reaches 9 mm in, so the window edge and every drop of glue sit behind opaque PETG. A 45° sight line, refracted through the acrylic, misses the glue by more than 1.2 mm. The 45° roof grows from the outer skin, so it prints face-down without support.</p>
+<p>The window is held between the lip and that 45° wedge, and the smallest window overlaps the throat by 3.5 mm a side. Seams and window glue go on in one session, face-down: the whole seam face, plus small dabs at the lip corner. Film is cut back 8 mm, and a spacer thinner than the lip makes sure the window lands on the lip.</p></div>
+<div><button class="sheet" data-src="concepts/03-construction-details.svg" aria-label="Open details sheet"><svg viewBox="500 90 420 360" role="img" aria-label="Detail B: hidden window groove behind the rim, with sight line"><image href="concepts/03-construction-details.svg" width="1400" height="1000"/></svg></button><div class="cap">Detail B: hidden window groove, 8:1</div></div>
 </div>
 
 <div class="row">
@@ -132,14 +138,14 @@ dialog .x{position:sticky;top:0;float:right;margin:8px;min-width:44px;min-height
 
 <div class="row">
 <div><h3>Desiccant basket on rails</h3>
-<p>A 180 × 60 × 32 mm basket with slotted walls holds 8–10 packs of 10 g each. It slides onto two dovetail rails from the open printer side, and the printer traps it once the cover is mounted. With the cover off, slide it out to recharge the gel.</p></div>
+<p>A 180 × 60 × 32 mm basket with slotted walls holds 8–10 packs of 10 g each. It slides onto two dovetail rails from the open printer side, riding on the rail tops 0.6 mm over the band step, to end stops. A magnet in each stop pulls the basket in at about 4 N, roughly 2.2× its weight, so it stays put with the cover off. Slide it out to recharge the gel.</p></div>
 <div><button class="sheet" data-src="concepts/03-construction-details.svg" aria-label="Open details sheet"><svg viewBox="40 480 640 360" role="img" aria-label="Detail D: basket section on dovetail rails with silica packs"><image href="concepts/03-construction-details.svg" width="1400" height="1000"/></svg></button><div class="cap">Detail D: basket on dovetail rails</div></div>
 </div>
 
 <div class="row">
 <div><h3>Dimensions and clearances</h3>
-<p>Inside is 260 × 300 × 100 mm, enough for a 1 kg spool (Ø200 × 70) on the stock holder. Clearances: 27 mm beside the finger pulls, 23 mm above the basket and 12 mm in front of the spool. Every number comes from one parameter file, and a script redraws all the sheets from it.</p></div>
-<div><button class="sheet" data-src="concepts/02-orthographic.svg" aria-label="Open orthographic sheet"><img src="concepts/02-orthographic.svg" alt="Orthographic views: front with magnets and split lines, right side, sections A-A and B-B, top"></button><div class="cap">Sheet 02: orthographic views and sections</div></div>
+<p>Inside is 260 × 300 × 100 mm, enough for a 1 kg spool (Ø200 × 70) on the stock holder, with a 248 × 288 mm clear view. Clearances: 17 mm to the finger-pull bumps, 26 mm above the basket and 23 mm between the spool and the window. Every number comes from one parameter file, and the script that redraws the sheets also runs 53 fit, visibility and printability checks.</p></div>
+<div><button class="sheet" data-src="concepts/02-orthographic.svg" aria-label="Open orthographic sheet"><img src="concepts/02-orthographic.svg" alt="Orthographic views: front, rear with magnet slots, sections A-A and B-B, top"></button><div class="cap">Sheet 02: orthographic views and sections</div></div>
 </div>
 </div></section>
 
@@ -148,10 +154,11 @@ dialog .x{position:sticky;top:0;float:right;margin:8px;min-width:44px;min-height
 <div class="tw"><table class="stack">
 <thead><tr><th>Requirement</th><th>How the concept meets it</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td>PETG walls that stick to the printer magnetically</td><td>Printed PETG frame with 16 N52 magnets in the rear flange</td><td><span class="tag ok">met</span></td></tr>
-<tr><td>Perspex window epoxied into the walls</td><td>3 mm cast acrylic on a 10 mm lip, clear 2-part epoxy</td><td><span class="tag ok">met</span></td></tr>
+<tr><td>PETG walls that stick to the printer magnetically, no flange</td><td>32 × 10×2×2 N52 bars glued into slots in the wall ends</td><td><span class="tag ok">met</span></td></tr>
+<tr><td>Perspex slotted into the walls, no glue visible</td><td>Held between a 9 mm rim and a 45° wedge; glue dabs at the lip corner, capillary break, hidden at 45°</td><td><span class="tag ok">met</span></td></tr>
+<tr><td>Reuse the keyboard magnets</td><td>Same 10×2×2 N52 block as split-tkl</td><td><span class="tag ok">met</span></td></tr>
 <tr><td>Desiccant basket on one wall</td><td>Removable basket on rails on the bottom wall</td><td><span class="tag dc">decide</span></td></tr>
-<tr><td>No fasteners</td><td>Only magnets, printed parts and epoxy, including the seams</td><td><span class="tag ok">met</span></td></tr>
+<tr><td>No fasteners</td><td>Only magnets, printed parts and epoxy; seams are glued tongue-and-groove</td><td><span class="tag ok">met</span></td></tr>
 <tr><td>Whole assembly pulls off; hand holds in the walls</td><td>Two closed 45° undercut finger pulls</td><td><span class="tag ok">met</span></td></tr>
 <tr><td>Fits the CORE One spool side</td><td>Sized from published overall dimensions; side features not yet measured</td><td><span class="tag vf">verify</span></td></tr>
 </tbody></table></div>
@@ -160,9 +167,9 @@ dialog .x{position:sticky;top:0;float:right;margin:8px;min-width:44px;min-height
 <section class="band" id="print"><div class="wrap">
 <div class="row" style="border-top:0;padding-top:0">
 <div><h2>Prints in three plates</h2>
-<p>Each corner is an L, 151 × 171 mm by 106 mm tall. Two nest rotated 180° on the 250 × 220 bed, contact face down, so the magnet face comes out as flat as the sheet. The top corners carry the finger pulls and the bottom corners carry the rails. Plate 3 holds the basket, four splice plates and magnet test coupons.</p>
-<ul class="k"><li>PETG, 4 perimeters, 25 % gyroid, 0.2 mm layers</li><li>About 0.94 kg including infill and brims</li><li>Print the coupons first and test the pull on the printer</li></ul></div>
-<div><button class="sheet" data-src="concepts/04-print-plan.svg" aria-label="Open print plan"><svg viewBox="40 100 1320 400" role="img" aria-label="Three bed layouts: two L-shaped corners on each of plates 1 and 2, basket and splices on plate 3"><image href="concepts/04-print-plan.svg" width="1400" height="1000"/></svg></button><div class="cap">Sheet 04: plates for the CORE One bed</div></div>
+<p>Each corner is an L, 137 × 157 mm by 106.6 mm tall. Two nest rotated 180° on the 250 × 220 bed, <strong>front face down</strong>, so the face you see gets the sheet finish and the magnet slots are plain pockets on top. The top corners carry the finger pulls and the bottom corners carry the rails. Plate 3 holds the basket and four magnet test coupons.</p>
+<ul class="k"><li>PETG, 3 mm walls, 0.2 mm layers; chamfer or elephant-foot compensation on the visible edge</li><li>About 0.76 kg including allowance</li><li>Print the coupons first; test pull-off and sliding on the printer</li></ul></div>
+<div><button class="sheet" data-src="concepts/04-print-plan.svg" aria-label="Open print plan"><svg viewBox="40 100 1320 400" role="img" aria-label="Three bed layouts: two L-shaped corners on each of plates 1 and 2, basket and coupons on plate 3"><image href="concepts/04-print-plan.svg" width="1400" height="1000"/></svg></button><div class="cap">Sheet 04: plates for the CORE One bed</div></div>
 </div>
 </div></section>
 
@@ -171,21 +178,21 @@ dialog .x{position:sticky;top:0;float:right;margin:8px;min-width:44px;min-height
 <div class="tw"><table class="stack">
 <thead><tr><th>Part</th><th>Spec</th><th>Qty</th><th>Sources</th></tr></thead>
 <tbody>
-<tr><td>Cast acrylic window</td><td>3 mm clear, 258 × 298 mm</td><td class="n">1</td><td><a href="https://cutmy.co.uk/plastic/acrylic-perspex-sheets/clear">Cut My</a> · <a href="https://tapplastics.com/acrylic_sheets_cast_clear">TAP Plastics</a> · <a href="https://acmeplastics.com/cut-to-size-clear-acrylic-sheet-cast">Acme</a></td></tr>
-<tr><td>Disc magnets</td><td>Ø10 × 3 mm N52, axial</td><td class="n">16 + 4</td><td><a href="https://www.supermagnete.de/eng/disc-magnets-neodymium/disc-magnet-10mm-3mm_S-10-03-N52N">supermagnete</a> · <a href="https://www.mcmaster.com/products/magnets/magnet-grade~n52/">McMaster-Carr</a></td></tr>
-<tr><td>Clear epoxy</td><td>Loctite EA E-30CL or similar</td><td class="n">~25 ml</td><td><a href="https://www.mcmaster.com/loctite-e-30cl">McMaster-Carr</a></td></tr>
+<tr><td>Cast acrylic window</td><td>3 mm clear, 260 × 300 mm</td><td class="n">1</td><td><a href="https://cutmy.co.uk/plastic/acrylic-perspex-sheets/clear">Cut My</a> · <a href="https://tapplastics.com/acrylic_sheets_cast_clear">TAP Plastics</a> · <a href="https://acmeplastics.com/cut-to-size-clear-acrylic-sheet-cast">Acme</a></td></tr>
+<tr><td>Block magnets (same as split-tkl)</td><td>10 × 2 × 2 mm N52, magnetised through 2 mm</td><td class="n">36 + spares (buy 50)</td><td>Generic listings, search "10x2x2mm N52 block"; no verified supplier yet</td></tr>
+<tr><td>Clear epoxy</td><td>Loctite EA E-30CL or similar</td><td class="n">~30 ml</td><td><a href="https://www.mcmaster.com/loctite-e-30cl">McMaster-Carr</a></td></tr>
 <tr><td>Silica gel packs</td><td>10 g, orange-indicating</td><td class="n">8–10</td><td><a href="https://www.walmart.com/ip/10-Gram-50-Packs-Dry-Dry-Food-Safe-Orange-Indicating-Orange-to-Dark-Green-Mixed-Silica-Gel-Packets-FDA-Compliant/119952149">Dry &amp; Dry</a> · <a href="https://www.walmart.com/ip/wisedry-20-Gram-12-Packs-Rechargeable-Silica-Gel-Packets-Microwave-Fast-Reactivate-2MINS-Moisture-Absorber-Desiccant-Packs-Orange-Indicating-Beads-Fo/2092689921">wisedry</a></td></tr>
-<tr><td>PETG filament</td><td>1.75 mm</td><td class="n">≈ 0.95 kg</td><td><a href="https://www.prusa3d.com/product/prusament-petg-jet-black-1kg/">Prusament</a></td></tr>
-<tr><td>Foam seal tape (optional)</td><td>closed-cell, 12–15 × 1–1.5 mm</td><td class="n">1.3 m</td><td><a href="https://www.polymax.co.uk/foam-strip-12mm-x-3mm-x-10m">Polymax</a> · <a href="https://au.rs-online.com/web/p/foam-tapes/6191758">RS</a></td></tr>
+<tr><td>PETG filament</td><td>1.75 mm</td><td class="n">≈ 0.8 kg</td><td><a href="https://www.prusa3d.com/product/prusament-petg-jet-black-1kg/">Prusament</a></td></tr>
+<tr><td>Foam or felt tape (optional)</td><td>closed-cell, 4–5 mm × ≤1 mm</td><td class="n">1.2 m</td><td>only if the wall end doesn't seal; test first</td></tr>
 </tbody></table></div>
-<p class="cap">Prices vary by region and aren't listed. The magnet rating (≈2.3 kg each) is the vendor's figure; the 11 kgf total assumes about a third of it through the skin and paint.</p>
+<p class="cap">Prices vary by region and aren't listed. No vendor publishes a rating for 10×2×2 mm. The ≈0.55 kg used here is scaled from supermagnete's 10×4×2 mm block (≈1.1 kg), and the 8.8 kgf total assumes half of it through the glue film and paint.</p>
 </div></section>
 
 <section class="band" id="measure" style="background:var(--panel)"><div class="wrap">
 <div class="row" style="border-top:0;padding-top:0">
 <div><h2>Six measurements before CAD</h2>
 <ol>
-<li>Is a 302 × 342 mm ring around the spool flat steel, free of screws and vents? <span class="tag vf">verify</span></li>
+<li>Is the 266 × 306 mm outline of the 4.6 mm wall end on flat steel, free of screws and vents? <span class="tag vf">verify</span></li>
 <li>Spool hub position from the front edge and the floor <span class="tag vf">verify</span></li>
 <li>How far a full spool stands proud of the side, which sets the depth <span class="tag vf">verify</span></li>
 <li>Is the PTFE inlet inside the footprint, or does it need a notch? <span class="tag vf">verify</span></li>
@@ -202,17 +209,18 @@ dialog .x{position:sticky;top:0;float:right;margin:8px;min-width:44px;min-height
 <div class="tw"><table class="stack">
 <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
 <tbody>
-<tr><td>Pull too weak or too strong</td><td>Coupon test first; leave out magnets, or add a second ring</td></tr>
+<tr><td>Sliding resistance only ≈1.64× the cover's weight</td><td>Coupon test for sliding; room for 48 magnets; or switch to 10×3×2 bars</td></tr>
+<tr><td>Glue in the visible aperture</td><td>Dabs at the lip corner only; film cut back 8 mm; seams fully glued; capillary break; checked hidden at 45°</td></tr>
 <tr><td>Epoxy crazes the acrylic</td><td>Cast sheet and solventless epoxy; test on an offcut</td></tr>
-<tr><td>Frame bows over the 300 mm spans</td><td>Glue the seams on a flat reference; the window stiffens the box once bonded</td></tr>
-<tr><td>Seal leaks, desiccant saturates quickly</td><td>Optional thin foam tape on the flange; indicating gel shows when to recharge</td></tr>
+<tr><td>Seams step or open</td><td>Tongue-and-groove, glue-up on a flat surface; the captured window ties the corners</td></tr>
+<tr><td>Seal leaks, desiccant saturates quickly</td><td>Iron the contact face; optional thin tape on the wall end; indicating gel shows when to recharge</td></tr>
 <tr><td>Cover larger than the flat steel area</td><td>Measurement 1 before CAD; everything is parametric</td></tr>
 </tbody></table></div>
 </div></section>
 </main>
 
 <footer class="band foot"><div class="wrap">
-Repository: <a href="https://github.com/justinberi/pco_filament_cover">github.com/justinberi/pco_filament_cover</a>. It holds the parameters, the drawing generator, the BOM and the design notes. Concept stage, December 2026. Click any sheet to open it full size.
+Repository: <a href="https://github.com/justinberi/pco_filament_cover">github.com/justinberi/pco_filament_cover</a>. It holds the parameters, the drawing generator, the BOM and the design notes. Concept v2, December 2026. Click any sheet to open it full size.
 </div></footer>
 
 <dialog id="lb" aria-label="Drawing sheet"><button class="x" id="lbx">Close</button><img id="lbi" alt=""></dialog>
