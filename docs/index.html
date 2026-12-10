@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spool cover design review</title>
+<meta name="claude:search" content="Design review of a magnetic, fastener-free 3D-printed PETG spool cover with an epoxied acrylic window and desiccant basket for a Prusa CORE One printer. Shows concept drawings, construction details, print plan, bill of materials, requirement checks, risks and open measurements. Reads like an engineering drawing package or design review board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design review package for makers, calm and exact
+   IDEA the drawing set pinned to a review board: steel title band, paper sheets, orange PETG marks
+   PICTURE the pictorial concept sheet, large in the first screen, with key figures beside it
+   COLOUR steel #2d3036 band, white paper, PETG orange #f26a21, acrylic blue #2f8fc0 for open items
+   TYPE Barlow Semi Condensed 700 for titles + Barlow for text
+   LAYOUT laptop: steel band with title and figures, the sheet beneath full width; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171b);--ink:light-dark(#1b1d21,#e9eaec);--mute:light-dark(#5b6068,#a3a8b0);--rule:light-dark(#dfe1e4,#2f3238);--panel:light-dark(#f5f6f7,#1d2025);--steel:#2d3036;--petg:#f26a21;--petgt:light-dark(#b8480c,#ff8c4a);--acr:light-dark(#1f78a8,#6fc1e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--petgt)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--steel);color:#f2f3f4;padding-bottom:0}
+.top a{color:#ffb38a}
+.lede{font-size:18px;color:#d5d8dc;max-width:62ch;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:2px;margin:26px 0 0;background:#454950;border:2px solid #454950}
+.fg{background:var(--steel);padding:12px 14px}
+.fg b{display:block;font:700 clamp(22px,2.4vw,28px)/1.1 "Barlow Semi Condensed",sans-serif;color:#fff;white-space:nowrap}
+.fg span{font-size:14px;color:#b9bec5}
+@media(max-width:600px){.fg:last-child:nth-child(odd){grid-column:1/-1}}
+.hero{margin-top:26px;background:#fff;border-radius:6px 6px 0 0;overflow:hidden;cursor:zoom-in;display:block;border:0;padding:0;width:100%}
+.hero img{display:block;width:100%;height:auto}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+.scroll a{flex:none;padding:10px 12px;border-radius:4px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--panel);outline:2px solid var(--petg);outline-offset:-2px}
+@media(max-width:900px){.nav{position:static}}
+.ask{border-left:4px solid var(--petg);background:var(--panel);padding:16px 18px;margin:0 0 8px;border-radius:0 6px 6px 0}
+.ask ol{margin:8px 0 0;padding-left:22px}
+.ask li{margin:6px 0}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:start;padding:28px 0;border-top:1px solid var(--rule)}
+.row:first-of-type{border-top:0}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
+.sheet{display:block;background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:hidden;cursor:zoom-in;padding:0;width:100%}
+.sheet svg,.sheet img{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.ok{background:color-mix(in srgb,var(--petg) 16%,transparent);color:var(--petgt)}
+.vf{background:color-mix(in srgb,var(--acr) 16%,transparent);color:var(--acr)}
+.dc{background:color-mix(in srgb,#c2185b 14%,transparent);color:light-dark(#a3134c,#f27aa5)}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:4px 0}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;background:var(--panel);font-size:14px}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px}
+.foot{background:var(--steel);color:#c9cdd2;font-size:15px}
+.foot a{color:#ffb38a}
+dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:#fff;border-radius:6px}
+dialog::backdrop{background:rgba(10,12,14,.82)}
+dialog img{display:block;width:min(1400px,96vw);height:auto}
+dialog .x{position:sticky;top:0;float:right;margin:8px;min-width:44px;min-height:44px;border:0;border-radius:4px;background:var(--steel);color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:12px;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>Spool cover design review</h1>
+<p class="lede">A fastener-free PETG cover for the spool on the side of a Prusa CORE One. It is held by 16 magnets, has an epoxied acrylic window and a desiccant basket, and comes off whole by its finger pulls. <strong style="color:#fff">The concept is ready for review. CAD is waiting on six measurements of the printer.</strong></p>
+<div class="figs">
+<div class="fg"><b>302 × 342 × 106</b><span>outside, mm</span></div>
+<div class="fg"><b>≈ 11 kgf</b><span>pull-off, 16 × N52 (est.)</span></div>
+<div class="fg"><b>0</b><span>fasteners</span></div>
+<div class="fg"><b>≈ 0.94 kg</b><span>PETG, 3 plates, no supports</span></div>
+<div class="fg"><b>258 × 298 × 3</b><span>cast acrylic window, mm</span></div>
+</div>
+<button class="hero" data-src="concepts/01-concept-pictorial.svg" aria-label="Open the pictorial sheet full size"><img src="concepts/01-concept-pictorial.svg" alt="Pictorial concept: orange PETG box on a steel printer side, acrylic window showing a blue spool and a grey desiccant basket, magnets around the rear flange, finger pull on the side wall"></button>
+</div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="scroll">
+<a href="#asks">Review asks</a><a href="#how">How it works</a><a href="#trace">Requirements</a><a href="#print">Printing</a><a href="#bom">Parts</a><a href="#measure">Measurements</a><a href="#risks">Risks</a>
+</div></nav>
+
+<main>
+<section class="band" id="asks"><div class="wrap">
+<h2>Four decisions for reviewers</h2>
+<div class="ask">
+<strong>Approve or redirect before CAD starts:</strong>
+<ol>
+<li><strong>Basket on the floor wall.</strong> The brief says "one of the side walls". The basket sits on the bottom wall so the packs rest by gravity and the indicating gel shows through the window. The alternative is a pocket hung on a vertical wall. <span class="tag dc">decide</span></li>
+<li><strong>Magnet ring in the rear flange:</strong> 16 × Ø10×3 N52 behind a 0.6 mm skin, about 11 kgf estimated. Firm, but you peel it off from one side by the pulls. <span class="tag dc">decide</span></li>
+<li><strong>Window flush inside the rim</strong>, glued to a 10 mm lip, rather than lapped over the outside face. The rim protects the edges, and the 1 mm gap absorbs the ±1 mm vendor tolerance. <span class="tag dc">decide</span></li>
+<li><strong>Four corner parts</strong>, joined with glued keys and splice plates, because the cover is bigger than the 250 × 220 bed. <span class="tag dc">decide</span></li>
+</ol>
+</div>
+</div></section>
+
+<section class="band" id="how" style="padding-top:0"><div class="wrap">
+<h2>How it works</h2>
+
+<div class="row">
+<div><h3>Held by magnets, nothing screwed</h3>
+<p>An 18 × 5 mm flange runs round the back. Its 16 blind pockets open to the front, leaving a 0.6 mm PETG skin against the printer, so the magnets never touch the powder coat. They print as plain holes with no pause; drop each magnet in on epoxy and cap it flush.</p>
+<p>The magnets avoid the seams, and any of them can be left out to soften the pull.</p></div>
+<div><button class="sheet" data-src="concepts/03-construction-details.svg" aria-label="Open details sheet"><svg viewBox="40 90 420 360" role="img" aria-label="Detail A: flange section with magnet, epoxy cap and skin against steel"><image href="concepts/03-construction-details.svg" width="1400" height="1000"/></svg></button><div class="cap">Detail A: flange magnet pocket, 7:1</div></div>
+</div>
+
+<div class="row">
+<div><h3>Window glued, flush in the rim</h3>
+<p>3 mm cast acrylic sits on a 10 mm printed lip. A 45° chamfer under the lip lets it print without supports. Scuff a 12 mm border, mask the aperture, bond with clear two-part epoxy and fill the 1 mm edge gap. Once cured, the window bridges all four seams and stiffens the frame.</p></div>
+<div><button class="sheet" data-src="concepts/03-construction-details.svg" aria-label="Open details sheet"><svg viewBox="500 90 420 360" role="img" aria-label="Detail B: window lip section with epoxy bond line and chamfer"><image href="concepts/03-construction-details.svg" width="1400" height="1000"/></svg></button><div class="cap">Detail B: window lip and bond, 7:1</div></div>
+</div>
+
+<div class="row">
+<div><h3>Finger pulls that hook, not slip</h3>
+<p>A closed pocket on each vertical wall is slanted 45° toward the window. Pulling straight off the printer draws the fingers deeper into the undercut. The back stays closed so the box stays sealed for the desiccant, and every down-facing surface is 45° or steeper, so no supports are needed.</p></div>
+<div><button class="sheet" data-src="concepts/03-construction-details.svg" aria-label="Open details sheet"><svg viewBox="960 90 400 360" role="img" aria-label="Detail C: finger pull section with 45 degree undercut"><image href="concepts/03-construction-details.svg" width="1400" height="1000"/></svg></button><div class="cap">Detail C: finger pull section</div></div>
+</div>
+
+<div class="row">
+<div><h3>Desiccant basket on rails</h3>
+<p>A 180 × 60 × 32 mm basket with slotted walls holds 8–10 packs of 10 g each. It slides onto two dovetail rails from the open printer side, and the printer traps it once the cover is mounted. With the cover off, slide it out to recharge the gel.</p></div>
+<div><button class="sheet" data-src="concepts/03-construction-details.svg" aria-label="Open details sheet"><svg viewBox="40 480 640 360" role="img" aria-label="Detail D: basket section on dovetail rails with silica packs"><image href="concepts/03-construction-details.svg" width="1400" height="1000"/></svg></button><div class="cap">Detail D: basket on dovetail rails</div></div>
+</div>
+
+<div class="row">
+<div><h3>Dimensions and clearances</h3>
+<p>Inside is 260 × 300 × 100 mm, enough for a 1 kg spool (Ø200 × 70) on the stock holder. Clearances: 27 mm beside the finger pulls, 23 mm above the basket and 12 mm in front of the spool. Every number comes from one parameter file, and a script redraws all the sheets from it.</p></div>
+<div><button class="sheet" data-src="concepts/02-orthographic.svg" aria-label="Open orthographic sheet"><img src="concepts/02-orthographic.svg" alt="Orthographic views: front with magnets and split lines, right side, sections A-A and B-B, top"></button><div class="cap">Sheet 02: orthographic views and sections</div></div>
+</div>
+</div></section>
+
+<section class="band" id="trace" style="background:var(--panel)"><div class="wrap">
+<h2>Every requirement in the brief is covered</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th>Requirement</th><th>How the concept meets it</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>PETG walls that stick to the printer magnetically</td><td>Printed PETG frame with 16 N52 magnets in the rear flange</td><td><span class="tag ok">met</span></td></tr>
+<tr><td>Perspex window epoxied into the walls</td><td>3 mm cast acrylic on a 10 mm lip, clear 2-part epoxy</td><td><span class="tag ok">met</span></td></tr>
+<tr><td>Desiccant basket on one wall</td><td>Removable basket on rails on the bottom wall</td><td><span class="tag dc">decide</span></td></tr>
+<tr><td>No fasteners</td><td>Only magnets, printed parts and epoxy, including the seams</td><td><span class="tag ok">met</span></td></tr>
+<tr><td>Whole assembly pulls off; hand holds in the walls</td><td>Two closed 45° undercut finger pulls</td><td><span class="tag ok">met</span></td></tr>
+<tr><td>Fits the CORE One spool side</td><td>Sized from published overall dimensions; side features not yet measured</td><td><span class="tag vf">verify</span></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="print"><div class="wrap">
+<div class="row" style="border-top:0;padding-top:0">
+<div><h2>Prints in three plates</h2>
+<p>Each corner is an L, 151 × 171 mm by 106 mm tall. Two nest rotated 180° on the 250 × 220 bed, contact face down, so the magnet face comes out as flat as the sheet. The top corners carry the finger pulls and the bottom corners carry the rails. Plate 3 holds the basket, four splice plates and magnet test coupons.</p>
+<ul class="k"><li>PETG, 4 perimeters, 25 % gyroid, 0.2 mm layers</li><li>About 0.94 kg including infill and brims</li><li>Print the coupons first and test the pull on the printer</li></ul></div>
+<div><button class="sheet" data-src="concepts/04-print-plan.svg" aria-label="Open print plan"><svg viewBox="40 100 1320 400" role="img" aria-label="Three bed layouts: two L-shaped corners on each of plates 1 and 2, basket and splices on plate 3"><image href="concepts/04-print-plan.svg" width="1400" height="1000"/></svg></button><div class="cap">Sheet 04: plates for the CORE One bed</div></div>
+</div>
+</div></section>
+
+<section class="band" id="bom" style="padding-top:0"><div class="wrap">
+<h2>Five things to buy</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th>Part</th><th>Spec</th><th>Qty</th><th>Sources</th></tr></thead>
+<tbody>
+<tr><td>Cast acrylic window</td><td>3 mm clear, 258 × 298 mm</td><td class="n">1</td><td><a href="https://cutmy.co.uk/plastic/acrylic-perspex-sheets/clear">Cut My</a> · <a href="https://tapplastics.com/acrylic_sheets_cast_clear">TAP Plastics</a> · <a href="https://acmeplastics.com/cut-to-size-clear-acrylic-sheet-cast">Acme</a></td></tr>
+<tr><td>Disc magnets</td><td>Ø10 × 3 mm N52, axial</td><td class="n">16 + 4</td><td><a href="https://www.supermagnete.de/eng/disc-magnets-neodymium/disc-magnet-10mm-3mm_S-10-03-N52N">supermagnete</a> · <a href="https://www.mcmaster.com/products/magnets/magnet-grade~n52/">McMaster-Carr</a></td></tr>
+<tr><td>Clear epoxy</td><td>Loctite EA E-30CL or similar</td><td class="n">~25 ml</td><td><a href="https://www.mcmaster.com/loctite-e-30cl">McMaster-Carr</a></td></tr>
+<tr><td>Silica gel packs</td><td>10 g, orange-indicating</td><td class="n">8–10</td><td><a href="https://www.walmart.com/ip/10-Gram-50-Packs-Dry-Dry-Food-Safe-Orange-Indicating-Orange-to-Dark-Green-Mixed-Silica-Gel-Packets-FDA-Compliant/119952149">Dry &amp; Dry</a> · <a href="https://www.walmart.com/ip/wisedry-20-Gram-12-Packs-Rechargeable-Silica-Gel-Packets-Microwave-Fast-Reactivate-2MINS-Moisture-Absorber-Desiccant-Packs-Orange-Indicating-Beads-Fo/2092689921">wisedry</a></td></tr>
+<tr><td>PETG filament</td><td>1.75 mm</td><td class="n">≈ 0.95 kg</td><td><a href="https://www.prusa3d.com/product/prusament-petg-jet-black-1kg/">Prusament</a></td></tr>
+<tr><td>Foam seal tape (optional)</td><td>closed-cell, 12–15 × 1–1.5 mm</td><td class="n">1.3 m</td><td><a href="https://www.polymax.co.uk/foam-strip-12mm-x-3mm-x-10m">Polymax</a> · <a href="https://au.rs-online.com/web/p/foam-tapes/6191758">RS</a></td></tr>
+</tbody></table></div>
+<p class="cap">Prices vary by region and aren't listed. The magnet rating (≈2.3 kg each) is the vendor's figure; the 11 kgf total assumes about a third of it through the skin and paint.</p>
+</div></section>
+
+<section class="band" id="measure" style="background:var(--panel)"><div class="wrap">
+<div class="row" style="border-top:0;padding-top:0">
+<div><h2>Six measurements before CAD</h2>
+<ol>
+<li>Is a 302 × 342 mm ring around the spool flat steel, free of screws and vents? <span class="tag vf">verify</span></li>
+<li>Spool hub position from the front edge and the floor <span class="tag vf">verify</span></li>
+<li>How far a full spool stands proud of the side, which sets the depth <span class="tag vf">verify</span></li>
+<li>Is the PTFE inlet inside the footprint, or does it need a notch? <span class="tag vf">verify</span></li>
+<li>Steel thickness and coating: the coupon pull test <span class="tag vf">verify</span></li>
+<li>Door and lid swing clearance <span class="tag vf">verify</span></li>
+</ol>
+<p class="cap">Printer size 415 × 444 × 555 mm from <a href="https://www.ifixit.com/Device/Prusa_CORE_One">iFixit</a>. The spool holder and PTFE inlet are on the side, per the <a href="https://help.prusa3d.com/article/core-one-glossary_980046?product=core-one">Prusa glossary</a>.</p></div>
+<div><button class="sheet" data-src="concepts/05-installed.svg" aria-label="Open installed sheet"><img src="concepts/05-installed.svg" alt="Cover on the printer's right side elevation and plan, with measurement checklist"></button><div class="cap">Sheet 05: installed on the CORE One</div></div>
+</div>
+</div></section>
+
+<section class="band" id="risks"><div class="wrap">
+<h2>Risks and how they're handled</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td>Pull too weak or too strong</td><td>Coupon test first; leave out magnets, or add a second ring</td></tr>
+<tr><td>Epoxy crazes the acrylic</td><td>Cast sheet and solventless epoxy; test on an offcut</td></tr>
+<tr><td>Frame bows over the 300 mm spans</td><td>Glue the seams on a flat reference; the window stiffens the box once bonded</td></tr>
+<tr><td>Seal leaks, desiccant saturates quickly</td><td>Optional thin foam tape on the flange; indicating gel shows when to recharge</td></tr>
+<tr><td>Cover larger than the flat steel area</td><td>Measurement 1 before CAD; everything is parametric</td></tr>
+</tbody></table></div>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+Repository: <a href="https://github.com/justinberi/pco_filament_cover">github.com/justinberi/pco_filament_cover</a>. It holds the parameters, the drawing generator, the BOM and the design notes. Concept stage, December 2026. Click any sheet to open it full size.
+</div></footer>
+
+<dialog id="lb" aria-label="Drawing sheet"><button class="x" id="lbx">Close</button><img id="lbi" alt=""></dialog>
+
+<script>
+{
+  const lb = document.getElementById('lb');
+  const img = document.getElementById('lbi');
+  document.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => {
+    img.src = b.dataset.src;
+    img.alt = b.getAttribute('aria-label') || '';
+    if (lb.showModal) lb.showModal();
+  }));
+  document.getElementById('lbx').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+}
+</script>
+</body>
+</html>
