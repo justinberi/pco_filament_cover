@@ -5,3 +5,6 @@ __pycache__/
 *.bgcode
 *.3mf.bak
 renders/
+cad/build/
+*.sc.bak
+!cad/renders/

@@ -72,7 +72,7 @@ A five-sided box, open toward the printer. The outside is plain, flangeless 3 mm
 
 - Magnet pull: 32 × 0.55 kg (estimated rating) × 0.5 derate ≈ **8.8 kgf**. The derate covers the glue film, the powder coat and thin sheet steel.
 - Sliding resistance is roughly 20 % of pull ≈ 1.8 kgf, against a cover of ≈1.07 kg (1.64×). That margin is the thinnest in the design: a 0.3–0.4 mm effective gap (paint, an uneven face) would cut it toward 1×. So the coupon test must check **sliding** as well as pull-off. If it slips, there's room for 48 magnets (6 per half-wall), or use 10 × 3 × 2 bars.
-- Mass: PETG ≈ 667 g on the cover (≈760 g of filament with coupons and allowance), acrylic ≈ 280 g, desiccant ≈ 100 g, magnets ≈ 11 g, epoxy ≈ 15 g: about 1.07 kg in total.
+- Mass: PETG ≈ 680 g in the CAD parts (4 corners, basket, 2 coupons; solid), acrylic ≈ 280 g, desiccant ≈ 100 g, magnets ≈ 11 g, epoxy ≈ 15 g: about 1.07 kg in total.
 
 ## Assumptions to verify on the printer (blocking CAD freeze)
 

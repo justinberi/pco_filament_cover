@@ -758,9 +758,9 @@ def sheet_print():
     sh.text(ox, oy - 10, "Plate 3 — basket, magnet coupons", "lab", extra='style="font-weight:700"')
     sh.rect(ox + s * 10, oy + s * 10, s * BL, s * BD, "o", 'fill="#c9ccd1"')
     sh.text(ox + s * (10 + BL / 2), oy + s * (10 + BD / 2) + 4, f"basket {BL:g}×{BD:g}×{BH:g}", "lab", "middle")
-    for i in range(4):
+    for i in range(2):
         sh.rect(ox + s * (12 + i * 45), oy + s * 100, s * 36, s * 18, "o2", f'fill="{PETG}" fill-opacity=".6"')
-    sh.text(ox + s * 10, oy + s * 136, "4 coupons: a 36 mm wall stub with 2 slots each", "lab")
+    sh.text(ox + s * 10, oy + s * 136, "2 coupons: a 36 mm wall stub with 2 slots each", "lab")
     notes = [
         f"Each corner is an L, {lx:g} × {ly:g} mm, {ZT:g} mm tall; the rim ({wf:g} mm) is the first layer.",
         "Front face down: the face you see gets the sheet finish; magnet slots open upward (plain pockets).",
@@ -843,7 +843,7 @@ def petg_volume_mm3(coupons=True):
     grips = 2 * (poly_area(grip_bump()) * (GL + 4) - (GD - T) * GH * GL)
     rails = 2 * 8 * poly_area(rail_section())
     basket = (2 * BL * BH + 2 * BD * BH) * BW + (BL - 2 * BW) * (BD - 2 * BW) * BB * 0.7
-    coupons = 4 * 36 * 18 * 6 if coupons else 0
+    coupons = 2 * 36 * 18 * MBT if coupons else 0   # 2 test coupons (cad: magnet_coupon.stl)
     return walls - pockets + grips + rails + basket + coupons
 
 

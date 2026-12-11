@@ -1,0 +1,69 @@
+{
+ "checks": [
+  {
+   "check": "joints: no conflicts, nothing floating",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "only the basket group moves, 1 dof",
+   "ok": true,
+   "value": 4
+  },
+  {
+   "check": "every printed body has a print face",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "no interference at home",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "basket slides fully out (front at z = 0)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "basket slide clear over the whole travel",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "no body left on Default material",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "basket volume matches hand calc",
+   "ok": true,
+   "value": 81858.6
+  },
+  {
+   "check": "tongues add / grooves remove the hand-calc volume",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "corners = frame + finger pulls + rails + seams (within 0.1 %)",
+   "ok": true,
+   "value": "449748 vs 449849 mm3"
+  },
+  {
+   "check": "window is the ordered sheet",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "36 magnets, 10 x 2 x 2",
+   "ok": true,
+   "value": 36
+  }
+ ],
+ "petg_g_model": 678.7,
+ "group_mass_kg": {
+  "111": 0.863,
+  "113": 0.105
+ }
+}
