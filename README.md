@@ -8,7 +8,8 @@ filament, grab the **finger pulls** and pull the whole cover off.
 
 ![CAD model, front](cad/renders/front_iso.png)
 
-> **Status: CAD done, ready to print.** The STL files below are exported from the SolidCraft model and checked
+> **Status: CAD done; test print pending.** Not printed yet: the owner will do the test print when time allows,
+> starting with the magnet test coupons. The STL files below are exported from the SolidCraft model and checked
 > (watertight, fit the bed, no support needed). Before printing the big parts, check the printer
 > measurements in the [design notes](docs/design-notes.md#assumptions-to-verify-on-the-printer-blocking-cad-freeze)
 > and print the magnet test coupons. If a measurement differs, change `design/parameters.json` and run `tools/make_cad.sh`.

@@ -78,6 +78,7 @@ Intended contacts are touching faces only, so no pairs were excluded.
 - **Edges:** sharp outside edges and corners, as in the concepts. The visible edge relies on the slicer's elephant-foot compensation, not a modelled chamfer.
 
 ## Open questions
+- **Test print: pending.** Nothing has been printed yet; the owner will test print when time allows. Start with the 2 magnet coupons (pull and sliding on the printer), then one corner to check the rim finish and seam fit.
 - **Printer measurements:** the outline depends on the measurements in `docs/design-notes.md` (side face size, spool position, steel coating). Check them before printing the corners.
 - **Magnet pull and sliding:** these are estimates until the coupon is tested on the printer. Sliding is the tightest margin, at 1.64×.
 - **Groove walls:** a 0.8 mm skin outside the seam groove is about two perimeters. If the seam shows through, widen the wall or move to a 1.0 mm tongue.
